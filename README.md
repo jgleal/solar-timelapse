@@ -2,24 +2,26 @@
 
 Stabilise, clean and assemble solar timelapses from smart telescopes.
 
-Smart telescopes like the ZWO Seestar hand you a finished timelapse video, not the
-individual frames. The Sun drifts around the frame, auto-exposure flickers between shots,
-and the occasional frame is black or torn. This turns that into something watchable.
+Sometimes all you have is the assembled timelapse video: frame export was not enabled, or
+the originals are long gone. The Sun drifts around the frame, auto-exposure flickers between
+shots, and the occasional frame is black or torn. This turns that into something watchable,
+starting from the video itself.
 
 ![Before and after](examples/before-after.jpg)
 
-## Why this exists
+## Where this fits
 
-No single tool covered the whole chain:
+There are excellent tools around this space, and they solve adjacent problems: PIPP for
+planetary pre-processing, Siril for registration and stacking, PSS for lucky-imaging stacks.
+They are worth using for what they are built for.
 
-| Tool | What it does | Why it wasn't enough |
-|---|---|---|
-| **PIPP** | Centring and quality culling — the hard part | Windows only, and stops before levelling, titles or montage |
-| **PSS** (Planetary System Stacker) | Stacks hundreds of frames into **one image** | Different job entirely |
-| **Siril** | Registration and stacking | Not a montage tool |
+This one covers a different chain, end to end and in one pass: **video in, stabilised video
+out** — extract, centre, screen, level, re-encode — and optionally assemble a finished piece
+with title cards, still photographs, a phase poster and music.
 
-So: extract, centre, screen, level, re-encode, and optionally assemble a finished piece with
-title cards, still photographs, a phase poster and music.
+The point is not that it does more. It is that the whole chain is scriptable, so changing
+one decision re-derives everything downstream: lengthen a transition and the soundtrack
+re-fits itself, switch to a vertical crop and the cards and posters follow.
 
 ## Quick start
 
