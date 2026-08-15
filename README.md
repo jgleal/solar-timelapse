@@ -7,7 +7,9 @@ the originals are long gone. The Sun drifts around the frame, auto-exposure flic
 shots, and the occasional frame is black or torn. This turns that into something watchable,
 starting from the video itself.
 
-![Before and after](examples/before-after.jpg)
+![Raw versus stabilised](examples/stabilisation.gif)
+
+*Left: as it came out of the telescope. Right: after processing.*
 
 ## Where this fits
 
@@ -118,9 +120,9 @@ verification that never lied.
 `montage.py` adds an opening card, the timelapse with an optional real-time clock, a
 cross-dissolved still sequence, the phase poster and credits, with music trimmed to fit.
 
-| | |
-|---|---|
-| ![Phase mosaic](examples/phase-mosaic.jpg) | ![Poster](examples/poster.jpg) |
+| Phase mosaic | Cover poster | Frames, raw vs processed |
+|---|---|---|
+| ![Phase mosaic](examples/phase-mosaic.jpg) | ![Poster](examples/poster.jpg) | ![Before and after](examples/before-after.jpg) |
 
 Two touches worth knowing about:
 
@@ -133,8 +135,6 @@ Two touches worth knowing about:
 **Music trimming**: pass `--audio-end` to say where in the track the music should stop. By
 default it ends where the track ends, so the only splice is at the *start*, hidden under the
 opening fade, and the finish resolves on its own.
-
-[Short preview clip](examples/preview.mp4) of the match cut.
 
 ## Notes
 
