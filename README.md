@@ -1,15 +1,18 @@
 # solar-timelapse
 
-Stabilise, clean and assemble solar timelapses from smart telescopes.
+Stabilise, clean and assemble solar timelapses.
 
-Sometimes all you have is the assembled timelapse video: frame export was not enabled, or
-the originals are long gone. The Sun drifts around the frame, auto-exposure flickers between
-shots, and the occasional frame is black or torn. This turns that into something watchable,
-starting from the video itself.
+Takes a timelapse **video** of the Sun and gives back a stable one. Any source will do —
+smart telescope, DSLR sequence, a phone behind a filter — as long as the solar disc is
+visible and roughly the same size throughout.
+
+Useful when the assembled video is all you have: frame export was not enabled, or the
+originals are long gone. The Sun drifts around the frame, auto-exposure flickers between
+shots, and the occasional frame is black or torn.
 
 ![Raw versus stabilised](examples/stabilisation.gif)
 
-*Left: as it came out of the telescope. Right: after processing.*
+*Left: the source video. Right: after processing.*
 
 ## Where this fits
 
@@ -44,6 +47,13 @@ python -m solar_timelapse.montage \
 Frames are kept on disk in `frames/raw/` (untouched) and `frames/processed/` (centred and
 levelled), so you can reprocess them in Siril, PixInsight or anything else. Starting from
 `frames/processed/` saves you the registration step: they are already aligned to sub-pixel.
+
+Already have individual frames rather than a video? Encode them first, at a quality high
+enough that the round trip costs nothing visible:
+
+```sh
+ffmpeg -framerate 30 -i frame_%05d.png -c:v libx264 -crf 10 -pix_fmt yuv420p source.mp4
+```
 
 ## How the centring works
 
@@ -90,11 +100,12 @@ to sway. `--subtract-background` removes it, at the cost of the sunset glow.
 black, so chaining several in/out pairs blacks out everything after the first fade-out.
 Segment fades are applied to the frames instead.
 
-**Two verification methods that are invalid here**, in case you reach for them: phase
-correlation between consecutive frames measures apparent content motion, and since the
-crescent's shape changes it carries the same flaw as the centroid; and the minimum enclosing
-circle stops matching the limb as soon as the crescent is thin, returning a radius close to R
-with a displaced centre — so it does not even self-validate.
+**Two verification methods that are invalid here**, in case you reach for them:
+
+- *Phase correlation* between consecutive frames measures apparent content motion. The
+  crescent's shape keeps changing, so it carries the same flaw as the centroid.
+- The *minimum enclosing circle* stops matching the limb as soon as the crescent is thin,
+  returning a radius close to R with a displaced centre — so it does not even self-validate.
 
 ## What the pipeline does
 
@@ -112,23 +123,23 @@ with a displaced centre — so it does not even self-validate.
 6. **Render** with sub-pixel translation, square or vertical crop, and edge extension rather
    than black fill.
 
-`--diagnostic` renders a video with the fitted circle drawn on every frame. It is the only
-verification that never lied.
+`--diagnostic` renders a video with the fitted circle drawn on every frame. Given how many
+plausible-looking measurements turned out to be wrong, this is the check worth trusting.
 
 ## Assembling a finished piece
 
 `montage.py` adds an opening card, the timelapse with an optional real-time clock, a
 cross-dissolved still sequence, the phase poster and credits, with music trimmed to fit.
 
-| Phase mosaic | Cover poster | Frames, raw vs processed |
-|---|---|---|
-| ![Phase mosaic](examples/phase-mosaic.jpg) | ![Poster](examples/poster.jpg) | ![Before and after](examples/before-after.jpg) |
+| Phase mosaic | Cover poster |
+|---|---|
+| ![Phase mosaic](examples/phase-mosaic.jpg) | ![Poster](examples/poster.jpg) |
 
 Two touches worth knowing about:
 
-- `--match-cut` brings the first photograph in with **its Sun exactly where the telescope's
-  was, and the same size**, then opens out to its natural framing. The same Sun seen by two
-  instruments.
+- `--match-cut` brings the first photograph in with **its Sun exactly where the timelapse
+  left it, and the same size**, then opens out to its natural framing. The same Sun seen by
+  two instruments.
 - `--mosaic` closes with the phase poster, assembling one phase at a time, then dissolving
   into the credits.
 
@@ -138,10 +149,11 @@ opening fade, and the finish resolves on its own.
 
 ## Notes
 
+- Python 3.10 or newer.
 - Fonts are looked up per platform; override with `SOLAR_TIMELAPSE_FONT`.
 - ffmpeg comes bundled via `imageio-ffmpeg`; no system install needed.
-- MP4 cover art (`--cover`) is read by VLC, Finder, Telegram and Plex. WhatsApp is not: it
-  builds its own preview from the first frames.
+- `--cover` embeds an image as MP4 cover art, without re-encoding. Support varies by
+  player and platform; some build their own preview from the first frames instead.
 
 ## Tests
 
